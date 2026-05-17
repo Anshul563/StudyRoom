@@ -57,7 +57,8 @@ export default function ChatPanel({ roomId, username }: ChatPanelProps) {
 
   // Connect WebSocket
   useEffect(() => {
-    const socket = new WebSocket(`ws://localhost:8000/ws/chat/${roomId}/${username}`);
+    const wsBase = window.location.hostname === 'localhost' ? 'ws://localhost:8000' : 'wss://ai-study-room-backend-production.up.railway.app';
+    const socket = new WebSocket(`${wsBase}/ws/chat/${roomId}/${username}`);
     
     socket.onmessage = (event) => {
       const data = JSON.parse(event.data);
@@ -118,7 +119,7 @@ export default function ChatPanel({ roomId, username }: ChatPanelProps) {
     }
   };
 
-  const mobileUploadUrl = `http://${window.location.hostname}:5173/mobile-upload/${roomId}/${user?.id}/${user?.username}/${uploadToken}`;
+  const mobileUploadUrl = `${window.location.origin}/mobile-upload/${roomId}/${user?.id}/${user?.username}/${uploadToken}`;
 
   const renderMessageContent = (msg: Message) => {
     if (msg.file_url) {
